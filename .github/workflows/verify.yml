@@ -22,4 +22,10 @@ jobs:
       - name: Trust the runner-mounted checkout
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: make check
-      - run: make check-wayland
+      - name: Verify the headless KWin bridge
+        run: |
+          compositor=$(mktemp -d)
+          trap 'rm -rf -- "$compositor"' EXIT
+          # The container cannot execute Fedora's file-capability-enabled KWin.
+          install -m 0755 /usr/bin/kwin_wayland "$compositor/kwin_wayland"
+          PATH="$compositor:$PATH" make check-wayland
