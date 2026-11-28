@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Name": "Input Keel",
+        "Description": "Context-aware US input for Arabic–English Fcitx sessions",
+        "Id": "englishguard",
+        "Version": "unreleased",
+        "License": "MIT"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "KPackageStructure": "KWin/Script"
+}
